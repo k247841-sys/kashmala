@@ -424,10 +424,12 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%
   sb.addEventListener('click',async()=>{
     if(sent)return;
     sb.disabled=true;sb.textContent='Bhej rahi ho... 💫';$('#sendMsg').textContent='';
+    const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);
     try{
-      const r=await fetch('https://formsubmit.co/ajax/aliuzair9998@gmail.com',{method:'POST',
+      const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl.signal,
         headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({_subject:'💌 Kashmala ke jawab aa gaye!',_template:'box',_captcha:'false',Jawab:buildText()})});
+        body:JSON.stringify({access_key:'WEB3FORMS_KEY',subject:'💌 Kashmala ke jawab aa gaye!',from_name:'Kashmala',message:buildText()})});
+      clearTimeout(to);
       const j=await r.json().catch(()=>({}));
       if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'fail');
       sent=true;sb.textContent='Bhej diya ✅';
