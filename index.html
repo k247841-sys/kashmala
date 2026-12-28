@@ -428,7 +428,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%
     try{
       const r=await fetch('https://api.web3forms.com/submit',{method:'POST',signal:ctl.signal,
         headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({access_key:'WEB3FORMS_KEY',subject:'💌 Kashmala ke jawab aa gaye!',from_name:'Kashmala',message:buildText()})});
+        body:JSON.stringify({access_key:'7643d0d0-208e-4037-9071-4436d5b0ae3f',subject:'💌 Kashmala ke jawab aa gaye!',from_name:'Kashmala',message:buildText()})});
       clearTimeout(to);
       const j=await r.json().catch(()=>({}));
       if(!r.ok||String(j.success)!=='true')throw new Error(j.message||'fail');
